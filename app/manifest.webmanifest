@@ -1,0 +1,20 @@
+{
+  "name": "Seguimiento de Autobuses · FIMOVIT",
+  "short_name": "Bus en Vivo",
+  "description": "Ubicación de autobuses y próximas llegadas por corredor y parada en Santo Domingo y Santiago.",
+  "lang": "es-DO",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9eeec",
+  "theme_color": "#0a6b62",
+  "categories": ["travel", "navigation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
