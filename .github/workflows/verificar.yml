@@ -1,0 +1,26 @@
+name: Verificar
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Revisar sintaxis de los scripts
+        run: python -m py_compile relevo.py actualizar_paradas.py pruebas/generar_avl_ejemplo.py pruebas/verificar.py
+      - name: Regenerar paradas desde el Excel y comprobar que no hay cambios pendientes
+        run: |
+          cp app/sw.js /tmp/sw.js
+          python actualizar_paradas.py
+          cp /tmp/sw.js app/sw.js   # la versión del service worker cambia en cada ejecución; se ignora aquí
+          git diff --exit-code -- app/index.html || (echo "::error::app/index.html no coincide con datos/Recorridos_Coordenadas.xlsx. Ejecute: python actualizar_paradas.py" && exit 1)
+      - name: Probar relevo con datos de ejemplo
+        run: python pruebas/verificar.py
